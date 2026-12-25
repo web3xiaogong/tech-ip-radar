@@ -1,0 +1,32 @@
+[
+  {
+    "name": "percentage_yield",
+    "pattern": "\\d+\\.?\\d*%",
+    "weight": 3,
+    "description": "收益率百分比数字"
+  },
+  {
+    "name": "guaranteed_return",
+    "pattern": "保本|保息|稳赚|零风险",
+    "weight": 10,
+    "description": "保证性收益承诺"
+  },
+  {
+    "name": "investment_recommendation",
+    "pattern": "荐股|跟单|带单|推荐买入",
+    "weight": 10,
+    "description": "投资推荐行为"
+  },
+  {
+    "name": "qr_code_solicitation",
+    "pattern": "二维码|扫码|加我|加微信|私聊",
+    "weight": 5,
+    "description": "引流行为"
+  },
+  {
+    "name": "money_amount",
+    "pattern": "日赚\\d+|月入\\d+|年赚\\d+",
+    "weight": 8,
+    "description": "具体收益金额声称"
+  }
+]

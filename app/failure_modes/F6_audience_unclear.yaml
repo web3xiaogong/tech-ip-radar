@@ -1,0 +1,24 @@
+id: F6
+name: 受众模糊
+tier: 2
+severity: medium
+description: 内容没有明确的目标受众，试图讨好所有人导致对谁都没价值
+detection:
+  type: text_pattern
+  rules:
+    - check: too_broad_audience
+      pattern: "(所有人|任何人|每个人|大家|各位|不管你是|无论你是)"
+      description: 使用过于宽泛的受众指代
+    - check: mixed_expertise_level
+      pattern: "(小白|入门|基础).*(高级|深入|源码|底层)"
+      apply_to: full_text
+      description: 同时面向新手和高级用户
+    - check: no_specific_role
+      pattern: "^(?!.*(开发者|工程师|产品经理|创业者|设计师|运营|研究员|独立开发者|builder)).*$"
+      apply_to: first_30_percent
+      description: 开头没有提到具体角色
+  min_matches: 2
+fix_suggestion: "明确一个目标受众：1.在开头指明'这篇写给XX的' 2.用受众的语言和痛点 3.删除与目标受众无关的内容段落"
+examples:
+  bad: "不管你是初学者还是资深专家，这篇文章都能帮到你..."
+  good: "如果你是独立开发者，正在为产品找第一批用户发愁，这个方法可能适合你..."

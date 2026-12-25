@@ -1,0 +1,31 @@
+id: F7
+name: 平台格式错配
+tier: 2
+severity: medium
+description: 内容格式与目标发布平台的最佳实践不匹配
+detection:
+  type: text_pattern
+  rules:
+    - check: too_long_for_xiaohongshu
+      platform: xiaohongshu
+      pattern: ".{2000,}"
+      description: 小红书内容超过2000字
+    - check: no_visual_for_bilibili
+      platform: bilibili
+      pattern: "^(?!.*(演示|截图|效果图|视频|动画|GIF)).*$"
+      apply_to: full_text
+      description: B站内容缺少视觉元素描述
+    - check: too_formal_for_x
+      platform: x
+      pattern: "(综上所述|总而言之|本文将|摘要|引言)"
+      description: X平台内容过于正式
+    - check: no_search_hook_for_zhihu
+      platform: zhihu
+      pattern: "^(?!.*(如何|为什么|怎么|什么|哪些|对比|区别)).*$"
+      apply_to: first_10_percent
+      description: 知乎内容开头缺少搜索型钩子
+  min_matches: 1
+fix_suggestion: "根据平台调整格式：知乎=搜索问题开头+方法论结构，B站=演示+过程+复盘，X=短平快进度日志，小红书=图文评测+结论先行"
+examples:
+  bad: "【知乎回答】综上所述，本文详细介绍了AI Agent的发展历程..."
+  good: "【知乎回答】为什么你的 AI Agent 总是'幻觉'？我测试了5种方案，只有这个靠谱..."

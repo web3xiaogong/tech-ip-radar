@@ -1,0 +1,38 @@
+id: F10
+name: B站完播率崩溃：技术内容无故事包装
+tier: 2
+severity: high
+description: 技术内容密度高、节奏慢、无故事包装，导致B站完播率崩溃
+detection:
+  type: text_pattern
+  rules:
+    - check: no_story_structure
+      pattern: "^(?!.*(故事|经历|遇到|发现|那天|当时|突然|没想到|结果|转折)).*$"
+      apply_to: full_text
+      platform: bilibili
+      description: 无故事/叙事结构
+    - check: lecture_style_title
+      pattern: "(系统讲解|详解|全面介绍|完整教程|从零开始学|入门到精通)"
+      apply_to: first_10_percent
+      platform: bilibili
+      description: 授课式标题缺乏吸引力
+    - check: no_3s_hook
+      pattern: "^(?!.*(你有没有|想象一下|如果告诉你|猜猜看|先看效果|震撼|厉害)).*$"
+      apply_to: first_5_percent
+      platform: bilibili
+      description: 开头缺少3秒钩子
+    - check: no_demo
+      pattern: "^(?!.*(演示|操作|实操|效果|展示|看看|运行|测试)).*$"
+      apply_to: full_text
+      platform: bilibili
+      description: 缺少操作演示环节
+  min_matches: 2
+fix_suggestion: "用「故事」包裹「知识」：1.开头3秒展示最终效果或抛出悬念 2.用'我如何在X场景下用Y解决Z问题'代替'系统讲解X' 3.穿插操作演示保持节奏"
+examples:
+  bad: "系统讲解AI Agent架构：从基础概念到高级应用，完整教程"
+  good: "我用AI Agent自动写了100篇研报，老板以为我加班了一个月｜从翻车到成功的全过程"
+diagnostic_metrics:
+  - metric: 完播率
+    healthy_threshold: ">=30%"
+  - metric: 3秒跳出率
+    healthy_threshold: "<50%"

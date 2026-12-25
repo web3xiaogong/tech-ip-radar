@@ -1,0 +1,30 @@
+id: F2
+name: 系列内容陷阱：宽度替代深度
+tier: 1
+severity: critical
+description: 做"从入门到精通"系列，每篇中等深度无代表作，宽度替代了深度
+detection:
+  type: text_pattern
+  rules:
+    - check: series_title_marker
+      pattern: "(系列|第[一二三四五六七八九十\\d]+[篇章讲期集部]|Part\\s*\\d|连载)"
+      apply_to: first_10_percent
+      description: 标题含系列标记
+    - check: cross_reference
+      pattern: "(上一篇|下一篇|上期|下期|上文|下文|前文|续篇|接上)"
+      apply_to: full_text
+      description: 内容含上下篇交叉引用
+    - check: no_standalone_completeness
+      pattern: "(前面提到|之前讲过|前文已经|详见第|参考第[一二三四五六七八九十\\d]+)"
+      apply_to: full_text
+      description: 缺乏独立完整性，依赖其他篇章
+  min_matches: 2
+fix_suggestion: "每篇独立成文：1.有明确主题词，可被搜索引擎独立索引 2.不依赖前后文即可理解 3.深度优先于宽度，一篇讲透一个问题"
+examples:
+  bad: "AI Agent系列第3篇：上一篇我们讲了基础概念，这篇继续讲进阶内容..."
+  good: "我如何用3个设计原则让Agent决策链成功率从32%提升到89%"
+diagnostic_metrics:
+  - metric: 单篇搜索独立性
+    healthy_threshold: 每篇可独立通过关键词搜索到达
+  - metric: 代表作识别度
+    healthy_threshold: 系列中至少1篇获得3倍以上平均互动

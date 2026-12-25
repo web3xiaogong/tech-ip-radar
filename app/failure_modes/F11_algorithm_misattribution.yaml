@@ -1,0 +1,36 @@
+id: F11
+name: 平台算法冷漠被误判为内容失败
+tier: 2
+severity: medium
+description: 创作者把低分发归因于内容质量而非算法机制，内容质量健康但分发量低时反复修改内容
+detection:
+  type: metric
+  rules:
+    - check: high_quality_low_distribution
+      description: 内容质量分高但分发量低——表明问题出在平台策略而非内容本身
+      conditions:
+        - field: quality_score
+          operator: ">="
+          threshold: 70
+        - field: distribution_score
+          operator: "<"
+          threshold: 30
+    - check: high_engagement_low_reach
+      description: 互动率高但触达量低——已触达用户认可内容但算法未放大
+      conditions:
+        - field: engagement_rate
+          operator: ">="
+          threshold: 5
+        - field: reach
+          operator: "<"
+          threshold: 500
+  min_matches: 1
+fix_suggestion: "区分内容质量问题和分发问题：1.如果互动率健康(>5%)但触达低，优化分发策略(发布时间/标签/封面)而非改内容 2.如果互动率也低，才需要修改内容本身"
+examples:
+  bad: "这篇阅读量只有50，内容写得太差了，重写。（实际互动率8%，是算法没分发）"
+  good: "这篇互动率8%说明内容质量没问题，但触达只有50——我需要优化发布时间和标签策略。"
+diagnostic_metrics:
+  - metric: 内容质量分vs分发量相关性
+    healthy_threshold: 正相关r>0.5
+  - metric: 误归因修改次数
+    healthy_threshold: 0

@@ -1,0 +1,22 @@
+id: F5
+name: 需求层级错配
+tier: 2
+severity: medium
+description: 内容定位的需求层级与目标受众不匹配（如给高级用户讲入门内容）
+detection:
+  type: text_pattern
+  rules:
+    - check: beginner_content_markers
+      pattern: "(入门|基础|初学者|小白|零基础|从零开始|Hello World)"
+      description: 包含入门级标记
+    - check: advanced_audience_markers
+      pattern: "(架构|分布式|微服务|高可用|性能优化|系统设计)"
+      description: 同时包含高级话题标记
+    - check: mixed_difficulty
+      pattern: "(简单来说|通俗地讲).*(底层|源码|原理)"
+      description: 难度级别混乱
+  min_matches: 2
+fix_suggestion: "明确目标受众层级：如果目标是高级用户，去掉入门铺垫直接进实战；如果目标是新手，把高级概念转化为类比"
+examples:
+  bad: "这篇文章面向有经验的开发者...首先我们来了解什么是API..."
+  good: "你已经用过 REST API，但可能没想过为什么你的 Agent 调用总是超时——问题出在..."

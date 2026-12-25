@@ -1,0 +1,30 @@
+id: F8
+name: 冷启动期使用成熟期内容策略
+tier: 2
+severity: high
+description: 粉丝为零时发深度长文，冷启动期使用成熟期内容策略，深度内容无法获得初始分发
+detection:
+  type: text_pattern
+  rules:
+    - check: deep_content_marker
+      pattern: "(深度分析|完整解读|全面解析|深入剖析|系统讲解|从零到一|全景解读|万字长文)"
+      apply_to: first_10_percent
+      description: 使用深度内容标记词
+    - check: no_search_hook
+      pattern: "^(?!.*(如何|怎么|为什么|什么是|哪个|对比|vs|区别|教程|入门)).*$"
+      apply_to: first_10_percent
+      description: 标题/开头缺少搜索型钩子词
+    - check: high_density_no_hook
+      pattern: "^(?!.*(踩坑|血泪|翻车|真实经历|实战|复盘|我的)).*(架构|原理|底层|源码|机制)"
+      apply_to: first_20_percent
+      description: 高密度技术内容但无经历型钩子
+  min_matches: 2
+fix_suggestion: "冷启动期策略：70%发可被搜索的L1内容（教程/对比/入门），30%L2内容。积累500+关注后再逐步增加深度长文比例"
+examples:
+  bad: "深度分析：AI Agent架构的底层原理与系统设计全景解读"
+  good: "如何选择AI Agent框架？我对比了LangChain、AutoGen和CrewAI（附决策清单）"
+diagnostic_metrics:
+  - metric: L1内容占比（冷启动期）
+    healthy_threshold: ">=70%"
+  - metric: 搜索型标题占比
+    healthy_threshold: ">=50%"

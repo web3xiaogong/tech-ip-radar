@@ -1,0 +1,25 @@
+id: F3
+name: 缺少叙事主体
+tier: 1
+severity: high
+description: 内容没有明确的叙事主体（人/项目/事件），读起来像教科书
+detection:
+  type: text_pattern
+  rules:
+    - check: no_first_person
+      pattern: "^(?!.*(我|我们|我的)).*$"
+      apply_to: full_text
+      description: 全文没有第一人称
+    - check: no_project_reference
+      pattern: "^(?!.*(项目|系统|工具|产品|案例)).*$"
+      apply_to: full_text
+      description: 全文没有具体项目引用
+    - check: no_timeline
+      pattern: "^(?!.*(昨天|上周|上个月|最近|今年|去年|Day\\s*\\d)).*$"
+      apply_to: full_text
+      description: 没有时间线索
+  min_matches: 2
+fix_suggestion: "加入明确叙事主体：1.用第一人称讲述 2.引用具体项目名 3.加入时间线（'上周我在OpenClaw项目中...'）"
+examples:
+  bad: "自动化工作流应该包含以下步骤：第一步设计流程，第二步..."
+  good: "上周我在 OpenClaw Agent 项目中重新设计了工作流，原来的3步流程被我砍成了1步..."

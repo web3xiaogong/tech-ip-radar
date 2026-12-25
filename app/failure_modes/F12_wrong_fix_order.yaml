@@ -1,0 +1,32 @@
+id: F12
+name: 修复顺序错误：先优化平台策略再修内容结构
+tier: 1
+severity: critical
+description: 同时存在内容结构问题和平台机制问题时，先优化平台策略而不修内容结构，逆序操作几乎无效
+detection:
+  type: composite
+  rules:
+    - check: content_structure_failures
+      description: 存在内容结构层失败（F1/F2/F3/F4任一）
+      requires_any:
+        - F1
+        - F2
+        - F3
+        - F4
+    - check: platform_mechanism_failures
+      description: 同时存在平台机制层失败（F7/F8/F9/F10任一）
+      requires_any:
+        - F7
+        - F8
+        - F9
+        - F10
+  min_matches: 2
+fix_suggestion: "正确修复顺序：P0 内容结构(F1知识→叙事) → P1 叙事主体(F3加入主体) → P2 需求层级(F5匹配层级) → P3 受众定位(F6聚焦人群) → P4 平台适配(F7-F10)。先修内容再优化分发"
+examples:
+  bad: "内容结构有问题但先去优化B站封面和标签，或者先研究知乎SEO"
+  good: "先修好内容结构(叙事逻辑+主体)，再适配平台(封面/标签/SEO)——内容是1，平台是0"
+diagnostic_metrics:
+  - metric: 修复动作顺序合规率
+    healthy_threshold: P0-P4顺序执行
+  - metric: 逆序修复失败率
+    healthy_threshold: 0

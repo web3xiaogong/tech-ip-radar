@@ -1,0 +1,33 @@
+id: F9
+name: 忽视知乎搜索优化
+tier: 2
+severity: high
+description: 在知乎发「观点文」没有搜索问题匹配，忽视知乎作为搜索引擎的核心属性
+detection:
+  type: text_pattern
+  rules:
+    - check: non_question_title
+      pattern: "^(?!.*(如何|怎么|为什么|什么是|哪个|能不能|有没有|是否|怎样|多少|？)).*$"
+      apply_to: first_5_percent
+      platform: zhihu
+      description: 标题非问题型格式
+    - check: no_search_keywords
+      pattern: "^(?!.*(教程|入门|对比|区别|推荐|选择|方案|解决|配置|部署|安装)).*$"
+      apply_to: full_text
+      platform: zhihu
+      description: 内容缺少搜索关键词
+    - check: opinion_without_question
+      pattern: "(我认为|我觉得|个人观点|依我看)"
+      apply_to: first_20_percent
+      platform: zhihu
+      description: 以观点开头而非回答问题
+  min_matches: 2
+fix_suggestion: "知乎7:3策略：70%发可被搜索的问题型回答（'如何...'/'为什么...'），30%观点类内容。回答要匹配用户真实搜索词"
+examples:
+  bad: "我认为AI Agent的未来发展方向是多模态融合，这是不可逆转的趋势。"
+  good: "如何从零搭建一个AI Agent？我用LangChain+GPT-4实现了一个自动化研报生成器"
+diagnostic_metrics:
+  - metric: 问题型标题占比（知乎）
+    healthy_threshold: ">=70%"
+  - metric: 搜索流量占总阅读比
+    healthy_threshold: ">=40%"

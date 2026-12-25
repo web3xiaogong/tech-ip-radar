@@ -1,0 +1,24 @@
+id: F1
+name: 知识逻辑替代叙事逻辑
+tier: 1
+severity: critical
+description: 内容以说明书式知识输出为主，缺少叙事钩子和问题呈现
+detection:
+  type: text_pattern
+  rules:
+    - check: starts_with_definition
+      pattern: "^(什么是|定义|概念|简介|概述)"
+      description: 以定义或概念开头
+    - check: no_pain_point_in_opening
+      pattern: "^(?!.*(痛点|问题|困境|难题|挑战|失败|踩坑|血泪)).*$"
+      apply_to: first_20_percent
+      description: 开头20%没有痛点描述
+    - check: no_personal_experience
+      pattern: "^(?!.*(我|亲身|实际|真实|经历|项目中)).*$"
+      apply_to: first_30_percent
+      description: 开头30%没有个人经历
+  min_matches: 2
+fix_suggestion: "将开头改为：痛点呈现→失败案例→转折→解法。用'我在项目X中遇到了Y问题'替代'什么是X'"
+examples:
+  bad: "什么是 AI Agent？AI Agent 是一种能够自主执行任务的智能系统..."
+  good: "上个月我的自动化系统崩了3次，每次都是同一个原因——Agent 的决策链断了..."

@@ -1,0 +1,30 @@
+id: F4
+name: 可分享性为零：只有用不有感
+tier: 1
+severity: critical
+description: 内容干货满满但无分享驱动力，只「有用」不「有感」，读者收藏但不转发
+detection:
+  type: text_pattern
+  rules:
+    - check: no_identity_resonance
+      pattern: "^(?!.*(说出了|戳中了|太真实|深有同感|我也是|终于有人说|一直想说)).*$"
+      apply_to: full_text
+      description: 无身份共鸣表达，缺少"说出我心声"的触发点
+    - check: no_unique_judgment
+      pattern: "^(?!.*(我认为|我的判断|反直觉|与主流不同|很少有人|被忽略的|没人提到|真正的原因)).*$"
+      apply_to: full_text
+      description: 无独特判断或反直觉观点
+    - check: no_pain_articulation
+      pattern: "^(?!.*(困境|两难|纠结|不知道怎么|难以抉择|进退两难|说不清楚)).*$"
+      apply_to: full_text
+      description: 没有帮受众表达他们不知道如何表达的困境
+  min_matches: 2
+fix_suggestion: "提升可分享性：1.加入「说出受众不知道如何表达的困境」 2.提供「别处找不到的独特判断」 3.让读者感觉'这就是我'而非仅仅'这有用'"
+examples:
+  bad: "Agent架构包含3个核心模块：规划、执行、反思。下面分别介绍每个模块的作用。"
+  good: "做AI Agent最大的困境不是技术选型，而是你永远不知道一个看起来完美的决策链为什么会在第7步突然崩溃——我认为这才是Agent工程的真正难题。"
+diagnostic_metrics:
+  - metric: 转发/收藏比
+    healthy_threshold: ">0.3"
+  - metric: 评论中身份共鸣占比
+    healthy_threshold: ">20%"
